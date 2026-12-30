@@ -12,6 +12,8 @@
     <p lang="{{ .Params.language }}">{{ .Params.summary }}</p>
     <a class="paper-link" href="{{ .RelPermalink }}">中文 <span aria-hidden="true">→</span></a>
     {{ with .Params.translation }}{{ with site.GetPage . }}<a class="paper-link" href="{{ .RelPermalink }}" lang="en">English →</a>{{ end }}{{ end }}
+    {{ with .Resources.GetMatch "researchboost.pdf" }}<a class="paper-link" href="{{ .RelPermalink }}" type="application/pdf">中文 PDF ↓</a>{{ end }}
+    {{ with .Params.translation }}{{ with site.GetPage . }}{{ with .Resources.GetMatch "researchboost.pdf" }}<a class="paper-link" href="{{ .RelPermalink }}" type="application/pdf">English PDF ↓</a>{{ end }}{{ end }}{{ end }}
   </article>
   {{ end }}
 </div>

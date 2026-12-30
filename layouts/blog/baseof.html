@@ -9,6 +9,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ .Title }} · Xu Huang</title>
   <meta name="description" content="{{ .Params.summary | default .Description }}">
+  {{ with .Resources.GetMatch "researchboost.pdf" }}
+  <meta name="citation_title" content="{{ $.Title }}">
+  <meta name="citation_author" content="ResearchBoost Team">
+  <meta name="citation_publication_date" content="{{ $.Date.Format "2006/01/02" }}">
+  <meta name="citation_language" content="{{ $.Params.language }}">
+  <meta name="citation_fulltext_html_url" content="{{ $.Permalink }}">
+  <meta name="citation_pdf_url" content="{{ .Permalink }}">
+  <link rel="alternate" type="application/pdf" href="{{ .Permalink }}">
+  {{ end }}
   <meta name="theme-color" content="#fafbf9">
   <link rel="canonical" href="{{ .Permalink }}">
   {{ with .Params.translation }}{{ with site.GetPage . }}<link rel="alternate" hreflang="{{ .Params.language }}" href="{{ .Permalink }}">{{ end }}<link rel="alternate" hreflang="{{ $.Params.language }}" href="{{ $.Permalink }}">{{ end }}
