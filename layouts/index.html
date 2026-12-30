@@ -95,6 +95,17 @@
         </article>
         {{ end }}
       </section>
+      {{ with site.GetPage "/blog/researchboost" }}
+      <section class="section" id="writing" aria-labelledby="writing-title">
+        <div class="section-heading"><h2 id="writing-title">Research blog</h2></div>
+        <article class="publication-entry">
+          <p class="publication-meta">ResearchBoost Team · {{ .Date.Format "Jan 2, 2006" }}</p>
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          {{ with .Resources.GetMatch "researchboost.pdf" }}<a class="paper-link" href="{{ .RelPermalink }}" type="application/pdf" hreflang="zh-CN">中文 PDF ↓</a>{{ end }}
+          {{ with site.GetPage .Params.translation }}{{ with .Resources.GetMatch "researchboost.pdf" }}<a class="paper-link" href="{{ .RelPermalink }}" type="application/pdf" hreflang="en">English PDF ↓</a>{{ end }}{{ end }}
+        </article>
+      </section>
+      {{ end }}
       <section class="section" id="awards" aria-labelledby="awards-title">
         <div class="section-heading"><h2 id="awards-title">Honors &amp; awards</h2></div>
         <ul class="awards-list">
